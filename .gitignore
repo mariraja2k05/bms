@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+
+# Node / frontend
+node_modules/
+dist/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local environment
+.env
+*.local
+
+# Database and runtime files
+*.db
+
+# Large archives and backups
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Notebook checkpoints
+.ipynb_checkpoints/

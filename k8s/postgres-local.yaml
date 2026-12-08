@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: bms
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bms-postgres
+  namespace: bms
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bms-postgres
+  template:
+    metadata:
+      labels:
+        app: bms-postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: bmsuser
+            - name: POSTGRES_PASSWORD
+              value: localbms123
+            - name: POSTGRES_DB
+              value: bmsdb
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: postgres-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bms-postgres
+  namespace: bms
+spec:
+  selector:
+    app: bms-postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
+  type: ClusterIP

@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "name": "ENB2012_energy_dataset",
+      "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00242/ENB2012_data.xlsx",
+      "license": "UCI Machine Learning Repository; verify original dataset license before production use.",
+      "target": [
+        "Y1 heating load",
+        "Y2 cooling load"
+      ],
+      "usage": "Energy consumption and indoor comfort prediction.",
+      "file": "ENB2012_data.xlsx",
+      "status": "downloaded"
+    },
+    {
+      "name": "occupancy_dataset",
+      "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00357/occupancy_data.zip",
+      "license": "UCI Machine Learning Repository; verify original dataset license before production use.",
+      "target": [
+        "Occupancy"
+      ],
+      "usage": "Occupancy prediction from room conditions.",
+      "file": "occupancy_data.zip",
+      "status": "downloaded"
+    },
+    {
+      "name": "synthetic_maintenance_prototype",
+      "url": "Synthetic prototype created locally because no public failure dataset was reliably reachable in this environment.",
+      "license": "Synthetic/demo only; not for production claims.",
+      "target": [
+        "failure"
+      ],
+      "usage": "Predictive maintenance pipeline demonstration.",
+      "file": "synthetic_maintenance.csv",
+      "status": "generated_local"
+    }
+  ]
+}
